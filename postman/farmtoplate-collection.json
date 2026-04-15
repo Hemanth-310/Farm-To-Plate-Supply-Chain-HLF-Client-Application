@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "Farm To Plate Supply Chain",
+    "description": "Hyperledger Fabric blockchain REST API for Farm To Plate supply chain",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products",
+        "description": "Get all products on blockchain"
+      }
+    },
+    {
+      "name": "Get Product by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/PROD001",
+        "description": "Get single product by ID"
+      }
+    },
+    {
+      "name": "Create Product (Farmer)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/products",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"PROD008\",\n  \"name\": \"Banana\",\n  \"farmerId\": \"FARMER001\",\n  \"farmLocation\": \"Chennai\",\n  \"harvestDate\": \"2026-04-15\",\n  \"quantity\": \"150\",\n  \"unit\": \"kg\",\n  \"pricePerUnit\": \"20\"\n}"
+        },
+        "description": "Farmer creates a new product on blockchain"
+      }
+    },
+    {
+      "name": "Process Product (Processor)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/PROD003/process",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"processedBy\": \"PROCESSOR001\",\n  \"qualityGrade\": \"A\"\n}"
+        },
+        "description": "Processor processes product - status changes HARVESTED to PROCESSED"
+      }
+    },
+    {
+      "name": "Ship To Retailer",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/PROD003/ship",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"retailerId\": \"RETAILER001\"\n}"
+        },
+        "description": "Ship product to retailer - status changes PROCESSED to SHIPPED"
+      }
+    },
+    {
+      "name": "Receive At Retailer",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/PROD003/receive",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "description": "Retailer receives product - status changes SHIPPED to RECEIVED"
+      }
+    },
+    {
+      "name": "Sell Product",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/products/PROD003/sell",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "description": "Retailer sells product - status changes RECEIVED to SOLD"
+      }
+    },
+    {
+      "name": "Get Product History",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/PROD001/history",
+        "description": "Get full blockchain history of a product - shows complete journey"
+      }
+    },
+    {
+      "name": "Get Products by Farmer",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/farmer/FARMER001",
+        "description": "CouchDB rich query - get all products by farmer ID"
+      }
+    },
+    {
+      "name": "Get Products by Status",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/status/HARVESTED",
+        "description": "CouchDB rich query - get all products by status"
+      }
+    }
+  ]
+}
